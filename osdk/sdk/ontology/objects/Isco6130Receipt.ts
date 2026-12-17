@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LivestockHerd } from './LivestockHerd.js';
-import type { GovernorGate } from './GovernorGate.js';
+import type { Isco6130SchemeEntry } from './Isco6130SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldRobot {
+export namespace Isco6130Receipt {
   export type PropertyKeys =
-    | 'batteryLevelPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastMaintenanceAt'
-    | 'operatingMode'
-    | 'robotSerial'
-    | 'sensorArrayActive'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<GovernorGate>;
-    readonly monitoredHerds: LivestockHerd.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6130SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevelPercent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryLevelPercent: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace FieldRobot {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace FieldRobot {
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingMode'
+     *   display name: 'ReceiptId'
      */
-    readonly operatingMode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotSerial'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotSerial: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorArrayActive'
+     *   display name: 'RootCid'
      */
-    readonly sensorArrayActive: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace FieldRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldRobot, FieldRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6130Receipt, Isco6130Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldRobot.Props = keyof FieldRobot.Props,
-  > = $Osdk.Instance<FieldRobot, OPTIONS, K>;
+    K extends keyof Isco6130Receipt.Props = keyof Isco6130Receipt.Props,
+  > = $Osdk.Instance<Isco6130Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldRobot.Props = keyof FieldRobot.Props,
+    K extends keyof Isco6130Receipt.Props = keyof Isco6130Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldRobot extends $ObjectTypeDefinition {
+export interface Isco6130Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldRobot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6130Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldRobot.ObjectSet;
-    props: FieldRobot.Props;
-    linksType: FieldRobot.Links;
-    strictProps: FieldRobot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldRobot';
-    description: 'An autonomous or semi-autonomous robotic unit performing crop tending, feed distribution, and livestock-health monitoring.';
-    displayName: 'Field-and-Barn Robot';
+    objectSet: Isco6130Receipt.ObjectSet;
+    props: Isco6130Receipt.Props;
+    linksType: Isco6130Receipt.Links;
+    strictProps: Isco6130Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6130Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6130.';
+    displayName: 'ISCO-6130 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface FieldRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<GovernorGate, false>;
-      monitoredHerds: $ObjectMetadata.Link<LivestockHerd, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6130SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevelPercent'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryLevelPercent: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface FieldRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface FieldRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingMode'
+       *   display name: 'ReceiptId'
        */
-      operatingMode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotSerial'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotSerial: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorArrayActive'
+       *   display name: 'RootCid'
        */
-      sensorArrayActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface FieldRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldRobot';
+    rid: 'ri.Isco6130Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldRobot = {
+export const Isco6130Receipt = {
   type: 'object',
-  apiName: 'FieldRobot',
+  apiName: 'Isco6130Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldRobot',
+    rid: 'ri.Isco6130Receipt',
   },
-} satisfies FieldRobot & { internalDoNotUseMetadata: { rid: string } } as FieldRobot;
+} satisfies Isco6130Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6130Receipt;
